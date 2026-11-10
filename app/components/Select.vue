@@ -1,13 +1,13 @@
 <template>
-    <div v-bind="$attrs" class="relative bg-[#111] rounded-xl overflow-hidden border border-neutral-800" ref="selectContainer">
-        <button @click="toggleDropdown" ref="triggerButton" class="relative w-full text-left flex justify-between items-center">
+    <div v-bind="$attrs" class="relative rounded-xl" ref="selectContainer">
+        <button @click="toggleDropdown" ref="triggerButton" class="ui-primary relative w-full text-left flex justify-between items-center">
             <slot />
         </button>
 
         <Teleport to="body">
             <Transition @before-enter="onBeforeEnter" name="dropdown">
-                <ul v-if="isOpen" ref="dropdownList" :style="dropdownStyle" class="fixed z-10 mt-1 w-full max-h-60 rounded-xl p-1 overflow-auto bg-[#111] border border-neutral-800 shadow-lg">
-                    <li v-for="option in props.options" @click="() => option.value === 'other' ? scrollTo('downloads') : selectOption(option)" class="select-none relative hover:bg-neutral-800 rounded-md p-2 cursor-pointer transition duration-150 flex items-center justify-between">
+                <ul v-if="isOpen" ref="dropdownList" :style="dropdownStyle" class="ui-panel ui-menu fixed z-[100] mt-2 w-full max-h-60 p-1.5 overflow-auto">
+                    <li v-for="option in props.options" @click="() => option.value === 'other' ? scrollTo('downloads') : selectOption(option)" class="ui-nav-link select-none relative p-2.5 text-sm cursor-pointer flex items-center justify-between">
                         <p v-if="option.value === 'other'" class="block truncate">
                             {{ option.name }}
                         </p>

@@ -2,9 +2,9 @@
     <main class="w-full min-h-screen flex flex-col p-5">
 
         <header class="w-full min-h-[66vh] flex flex-col justify-center items-center space-y-3">
-            <p class="font-bold text-5xl text-center">Open-source, free and <br /> modern file converter</p>
+            <p class="font-bold text-4xl sm:text-5xl leading-tight tracking-tight text-center bg-gradient-to-b from-white to-neutral-400 bg-clip-text text-transparent">Open-source, free and <br /> modern file converter</p>
 
-            <p class="w-96 text-center text-gray-300">
+            <p class="w-full max-w-96 text-center text-neutral-400 leading-relaxed pb-3">
                 Draconv is a cross-platform, free, modern and also open-source file conversion application built with Tauri.
             </p>
 
@@ -13,21 +13,21 @@
                 placeholder="asd"
                 :options="options"
             >
-                <div class="p-3 bg-white text-black rounded-xl flex justify-center items-center space-x-2 h-12">
+                <div class="px-5 py-3 flex justify-center items-center space-x-2 h-12 font-medium text-sm">
                     <Icon :name="os.icon" class="text-2xl" />
                     <p>Download for {{ os.name }}</p>
     
                 </div>
             </Select>
 
-            <p class="text-gray-400">Latest: {{ version }}</p>
+            <p class="text-neutral-500 text-xs tracking-wide pt-1">Latest: {{ version }}</p>
 
         </header>
 
 
         <div id="features" class="w-full max-w-7xl mx-auto px-4 scroll-mt-28">
 
-            <p class="font-bold text-4xl text-center mb-16">
+            <p class="font-semibold text-4xl tracking-tight text-center mb-16">
                 Features
             </p>
 
@@ -36,7 +36,7 @@
 
                 <!-- ORTA ÇİZGİ (DIVIDER) -->
                 <!-- Gradient ile yukarıdan aşağı silikleşen modern çizgi -->
-                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-[2px] bg-gradient-to-b from-neutral-800 to-transparent"></div>
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-gradient-to-b from-white/20 to-transparent"></div>
 
                 <!-- TIMELINE DÖNGÜSÜ -->
                 <div 
@@ -47,20 +47,20 @@
                 >
                     
                     <!-- 1. METİN KUTUSU -->
-                    <div class="w-full md:w-5/12 mb-8 md:mb-0 z-10 bg-neutral-900 rounded-lg">
+                    <div class="ui-panel w-full md:w-5/12 mb-8 md:mb-0 z-10">
                         <div 
                             class="p-6 md:p-8 rounded-2xl transition-all duration-300"
                             :class="index % 2 === 0 ? 'md:text-right' : 'md:text-left'"
                         >
-                            <h3 class="text-3xl font-bold text-white mb-4">{{ feature.title }}</h3>
-                            <p class="text-gray-400 text-lg leading-relaxed">{{ feature.description }}</p>
+                            <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-neutral-100 mb-4">{{ feature.title }}</h3>
+                            <p class="text-neutral-400 leading-relaxed">{{ feature.description }}</p>
                         </div>
                     </div>
 
                     <!-- 2. ORTA NOKTA (DOT) -->
                     <!-- Absolute ile tam ortaya hizalı -->
                     <div class="max-md:hidden absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center z-20">
-                         <div class="w-4 h-4 bg-neutral-800 border-2 border-green-600 rounded-full"></div>
+                         <div class="w-3 h-3 bg-neutral-300 border-[3px] border-neutral-900 ring-1 ring-white/20 rounded-full"></div>
                     </div>
 
                     <!-- 3. RESİM ALANI -->
@@ -70,11 +70,11 @@
                         :class="index % 2 === 0 ? 'md:justify-start' : 'md:justify-end'"
                     >
                         <!-- Resim Konteyneri (İsteğe bağlı border/glow için) -->
-                        <div class="relative rounded-lg overflow-hidden border border-neutral-800 shadow-2xl bg-gray-900">
+                        <div class="ui- relative overflow-hidden">
                              <img 
                                 :src="feature.image" 
                                 :alt="feature.title" 
-                                class="md:h-80 md:w-auto max-w-full object-cover"
+                                class="md:h-90 md:w-auto max-w-full object-cover"
                             />
                         </div>
                     </div>
@@ -83,16 +83,16 @@
         </div>
 
         <div id="downloads" class="scroll-mt-28">
-            <p class="font-bold text-3xl text-center mb-6">
+            <p class="font-semibold text-3xl tracking-tight text-center mb-6">
                 Downloads
             </p>
 
             <div class="items-center justify-center space-y-6 md:space-y-0 flex md:space-x-4 max-md:flex-col">
-                <section v-for="os in oss" :key="os.id" target="_blank" class="h-96 flex flex-col justify-start items-center space-y-2 bg-neutral-900 rounded-xl p-6 w-72 transition">
-                    <Icon :name="os.icon" class="text-4xl" />
-                    <p class="font-semibold text-lg">{{ os.name }}</p>
+                <section v-for="os in oss" :key="os.id" target="_blank" class="ui-panel min-h-96 flex flex-col justify-start items-center gap-3 p-6 w-full max-w-72">
+                    <Icon :name="os.icon" class="text-4xl text-neutral-300 mt-2" />
+                    <p class="font-semibold text-lg tracking-tight mb-3">{{ os.name }}</p>
                     <div v-for="download in downloadOptions ? downloadOptions[os.id] : []">
-                        <a :href="download.url" target="_blank" class="flex items-center space-x-2 bg-[#111] hover:bg-neutral-800 rounded-xl p-4 transition self-center">
+                        <a :href="download.url" target="_blank" class="ui-control flex items-center space-x-2 px-4 py-3 text-sm self-center">
                             <Icon name="solar:download-minimalistic-outline" class="text-2xl" />
                             <p>{{ download.name }}</p>
                         </a>
@@ -100,24 +100,24 @@
                 </section>
             </div>
 
-            <NuxtLink to="https://github.com/Drackin/Draconv" target="_blank" class="flex bg-neutral-900 p-5 w-72 justify-center items-center space-x-2 rounded-xl hover:bg-neutral-800 transition mt-5 mx-auto">
+            <NuxtLink to="https://github.com/Drackin/Draconv" target="_blank" class="ui-control flex p-4 w-full max-w-72 justify-center items-center space-x-2 text-sm mt-6 mx-auto">
                 <Icon name="simple-icons:github" />
                 <p>Browse builds on GitHub</p>
             </NuxtLink>
         </div>
 
         <div id="links" class="my-20 scroll-mt-28">
-            <p class="font-bold text-3xl text-center mb-6">
+            <p class="font-semibold text-3xl tracking-tight text-center mb-6">
                 Links
             </p>
 
             <div>
-                <p class="text-center text-gray-400 mb-4">
+                <p class="text-center text-neutral-400 leading-relaxed mb-6">
                     For any inquiries, feedback, or support, please reach out to us through the following channels:
                 </p>
 
                 <div class="flex justify-center items-center space-x-3 max-md:flex-col max-md:space-x-0 max-md:space-y-3">
-                    <NuxtLink v-for="link in links" :to="link.url" class="p-2 bg-neutral-900 rounded-xl flex items-center space-x-2">
+                    <NuxtLink v-for="link in links" :to="link.url" class="ui-control px-4 py-3 text-sm flex items-center space-x-2">
                         <Icon :name="link.icon" />
                         <p>{{ link.name }}</p>
                     </NuxtLink>
@@ -125,7 +125,7 @@
             </div>
         </div>
 
-        <p class="text-center">
+        <p class="text-center text-xs text-neutral-500 border-t border-white/10 pt-6 pb-2">
             &copy; 2026 Drackin, All rights reserved.
         </p>
 
@@ -193,7 +193,7 @@ const links = [
     {
         name: "My Website",
         url: "https://drackin.dev",
-        icon: "bxl:dev-to",
+        icon: "lucide:code-xml",
     },
     {
         name: "GitHub Account",

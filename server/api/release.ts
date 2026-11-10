@@ -1,6 +1,5 @@
 
 export default defineEventHandler(async (event) => {
-    let respo
     try {
         const data: any = await $fetch("https://api.github.com/repos/Drackin/Draconv/releases/latest")
 
@@ -25,10 +24,10 @@ export default defineEventHandler(async (event) => {
                 // dmg and app
                 macos: data.assets.filter((asset: any) => asset.name.endsWith(".dmg") || asset.name.endsWith(".app.tar.gz")).map((asset: any) => ({
                     // name: DMG and APP (app.tar.gz)
-                    name: asset.name.endsWith(".dmg") ? "Universal .DMG" : "Universal .APP",
+                    name: asset.name.endsWith(".dmg") ? (asset.name.includes("arm64") ? "Apple Silicon .DMG" : "Intel x64 .DMG") : (asset.name.includes("arm64") ? "Apple Silicon .TAR.GZ" : "Intel x64 .TAR.GZ"),
                     value: asset.name,
                     url: asset.browser_download_url,
-                })),
+                })).sort((a: any, b: any) => a.name.localeCompare(b.name)), // sort by name
             }
         }
     } catch (e) {
